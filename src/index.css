@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --royal-maroon: #5c0a1b;
+    --royal-burgundy: #6e1226;
+    --royal-emerald: #0b3b2e;
+    --royal-emerald-deep: #07281f;
+    --champagne-gold: #d4af37;
+    --champagne-gold-bright: #f2d27a;
+    --ivory-cream: #fbf6ee;
+    --ivory-warm: #f3e9d8;
+    --dusty-rose: #c88a8e;
+    --soft-pink: #f5d5d8;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+.font-cinzel {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.font-cormorant {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-bengali {
+  font-family: 'Noto Serif Bengali', serif;
+}
+
+.font-arabic {
+  font-family: 'Amiri', serif;
+}
+
+/* Luxury Golden Shimmer Text */
+.gold-shimmer-text {
+  background: linear-gradient(
+    110deg,
+    #a87f1e 0%,
+    #e6c465 25%,
+    #fff1b8 48%,
+    #d4af37 68%,
+    #9b7217 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 6s linear infinite;
+}
+
+.gold-shimmer-dark {
+  background: linear-gradient(
+    110deg,
+    #6e4d0c 0%,
+    #b68924 28%,
+    #d4af37 50%,
+    #8c6211 75%,
+    #5c3d07 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 7s linear infinite;
+}
+
+@keyframes goldShimmer {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}
+
+/* Hanging Lantern Gentle Sway */
+@keyframes lanternSway {
+  0%,
+  100% {
+    transform: rotate(-2.2deg);
+  }
+  50% {
+    transform: rotate(2.2deg);
+  }
+}
+
+.animate-lantern {
+  transform-origin: top center;
+  animation: lanternSway 5.4s ease-in-out infinite;
+}
+
+.animate-lantern-slow {
+  transform-origin: top center;
+  animation: lanternSway 6.8s ease-in-out infinite reverse;
+}
+
+/* Lantern Warm Pulse */
+@keyframes lanternGlow {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.animate-lantern-glow {
+  animation: lanternGlow 3.6s ease-in-out infinite;
+}
+
+/* Bridal Veil Soft Breeze */
+@keyframes veilBreeze {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) skewX(0deg) scale(1);
+    opacity: 0.34;
+  }
+  50% {
+    transform: translate3d(-6px, 3px, 0) skewX(-1.5deg) scale(1.015);
+    opacity: 0.52;
+  }
+}
+
+.animate-veil-breeze {
+  animation: veilBreeze 5.5s ease-in-out infinite;
+}
+
+/* Subtle Islamic Geometric Lattice Drift */
+@keyframes patternDrift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-pattern-drift {
+  animation: patternDrift 12s ease-in-out infinite;
+}
+
+/* Wax Seal Glow Pulse */
+@keyframes sealPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.35), 0 12px 28px rgba(0, 0, 0, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 28px 6px rgba(242, 210, 122, 0.45), 0 14px 32px rgba(0, 0, 0, 0.55);
+  }
+}
+
+.animate-seal-pulse {
+  animation: sealPulse 3s ease-in-out infinite;
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .gold-shimmer-text,
+  .gold-shimmer-dark,
+  .animate-lantern,
+  .animate-lantern-slow,
+  .animate-lantern-glow,
+  .animate-veil-breeze,
+  .animate-pattern-drift,
+  .animate-seal-pulse {
+    animation: none !important;
+  }
+}
